@@ -24,11 +24,9 @@ dependencies = [
 Repository = "https://github.com/vedicreader/lekhaka"
 Documentation = "https://vedicreader.github.io/lekhaka/"
 
-[project.entry-points.nbdev]
+
+[project.entry-points.fastship]
 lekhaka = "lekhaka._modidx:d"
-
-[tool.nbdev]
-
 [tool.hatch.build.targets.wheel]
 packages = ["lekhaka"]
 
@@ -38,5 +36,14 @@ include = ["/lekhaka", "/README.md", "/pyproject.toml"]
 [tool.hatch.version]
 path = "lekhaka/__init__.py"
 
+[tool.fastship]
+ship-path = "nbs"
+math = "dollars"
+title = "lekhaka"
+site-url = "https://vedicreader.github.io/lekhaka"
+description = "Books of verses read into chapters: verse numbers mended, chapters assembled, akṣaras repaired. On vishalakshi."
+open-graph = true
+twitter-card = true
+toc = true
 [dependency-groups]
-dev = ["nbdev>=3.3.4", "ipykernel>=7.3.0"]
+dev = ["fastship>=0.1.56", "ipykernel>=7.3.0"]
